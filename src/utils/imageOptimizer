@@ -1,0 +1,40 @@
+// 生成響應式圖片 URL（支持不同尺寸）
+export function getResponsiveImageUrl(url, width = null) {
+  if (!url) return "";
+  
+  // 已經是優化 URL，直接返回
+  if (url.includes("?")) return url;
+  
+  // 添加寬度參數優化檔案大小
+  if (width) {
+    return `${url}?w=${width}&q=75`;
+  }
+  
+  return url;
+}
+
+// 根據設備獲取最佳圖片寬度
+export function getOptimalImageWidth(isMobile) {
+  if (isMobile) {
+    return window.innerWidth < 480 ? 360 : 720;
+  }
+  return window.innerWidth < 1024 ? 800 : 1200;
+}
+
+// 生成 srcSet 用於響應式圖片
+export function generateSrcSet(url) {
+  if (!url) return "";
+  
+  const base = url.split("?")[0];
+  return `
+    ${base}?w=360&q=75 360w,
+    ${base}?w=720&q=75 720w,
+    ${base}?w=1200&q=80 1200w
+  `.trim();
+}
+
+// 預加載圖片（用於即將顯示的圖片）
+export function preloadImage(src) {
+  const img = new Image();
+  img.src = src;
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "\u6848\u4f8b\u540d\u7a31"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "\u526f\u6a19\u984c"
+    },
+    "style": {
+      "type": "string",
+      "description": "\u8a2d\u8a08\u98a8\u683c"
+    },
+    "area": {
+      "type": "string",
+      "description": "\u576a\u6578"
+    },
+    "location": {
+      "type": "string",
+      "description": "\u5730\u9ede"
+    },
+    "year": {
+      "type": "string",
+      "description": "\u5b8c\u5de5\u5e74\u4efd"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "\u6a19\u7c64"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "\u5c01\u9762\u5716\u7247 URL"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "\u5176\u4ed6\u5716\u7247 URLs"
+    },
+    "description": {
+      "type": "string",
+      "description": "\u6848\u4f8b\u63cf\u8ff0"
+    },
+    "is_hidden": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u662f\u5426\u5728\u6848\u4f8b\u5206\u4eab\u4e2d\u96b1\u85cf"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
